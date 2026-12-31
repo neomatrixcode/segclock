@@ -1,0 +1,17 @@
+# Salida de compilación
+build/
+
+# Clave de subida y su contraseña: nunca al repositorio
+signing/
+*.jks
+*.keystore
+keystore.properties
+
+# Herramientas descargadas
+tools/
+
+# Editor y sistema
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
