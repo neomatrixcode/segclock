@@ -73,3 +73,7 @@ adb shell am start -n io.github.neomatrixcode.segclock/.MainActivity --ez autost
 ## Publicación en Google Play
 
 Los pasos y el material están en [store/PUBLICAR.md](store/PUBLICAR.md).
+
+## Licencia
+
+[MIT](LICENSE).
