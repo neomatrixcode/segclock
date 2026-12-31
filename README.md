@@ -29,7 +29,9 @@ El proyecto no usa Gradle; un script llama directamente a las herramientas del S
 bash build.sh
 ```
 
-El resultado queda en `build/segclock.apk`. Si existe `signing/keystore.properties`, se firma con la clave de subida; si no, con la clave de depuración de Android.
+El resultado queda en `build/segclock.apk`. Si además hay un `bundletool-all-*.jar` en `tools/` (se descarga de <https://github.com/google/bundletool/releases>), también se genera `build/segclock.aab`, el formato que pide Google Play.
+
+Si existe `signing/keystore.properties`, se firma con la clave de subida; si no, con la clave de depuración de Android.
 
 `signing/keystore.properties` tiene este formato y no se sube al repositorio:
 

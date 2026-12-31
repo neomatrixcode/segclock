@@ -8,13 +8,13 @@ Estado al 31 de diciembre de 2026.
 - [x] Versión 1.0.0 (`versionCode` 1), con API objetivo 36 (Android 16), que es la que Play exige a apps nuevas.
 - [x] Clave de subida generada en `signing/upload.jks` (fuera del repositorio).
 - [x] APK firmado con la clave de subida y probado en Android 8.1, 9 y 16.
+- [x] Android App Bundle: `bash build.sh` genera `build/segclock.aab`, firmado con la clave de subida y validado con bundletool. Los APK que salen del bundle se probaron en Android 16.
 - [x] Textos de la ficha: [listing-es.md](listing-es.md).
 - [x] Icono, gráfico de funciones y capturas: [graphics/](graphics/).
 - [x] Política de privacidad: [../PRIVACY.md](../PRIVACY.md).
 
 ## Lo que falta
 
-- [ ] **Generar el AAB.** Play no acepta APK para apps nuevas; pide un Android App Bundle (`.aab`). Para generarlo hace falta `bundletool`, que todavía no está en esta máquina.
 - [ ] **Cuenta de desarrollador de Google Play.** Pago único de 25 USD y verificación de identidad en <https://play.google.com/console>.
 - [ ] **Publicar la política de privacidad en una URL pública.** Este repositorio es privado, así que `PRIVACY.md` no sirve como enlace. Opciones: un gist público, GitHub Pages en otro repositorio o cualquier página web propia.
 - [ ] **Prueba cerrada obligatoria.** Las cuentas personales nuevas deben hacer una prueba cerrada con al menos 12 testers durante 14 días antes de poder publicar en producción.
@@ -30,7 +30,7 @@ Al crear la app en Play Console, acepta **Play App Signing**: Google guarda la c
 1. **Crear la app.** Nombre "Reloj Segmentos: reloj de mesa", idioma español (Latinoamérica), tipo App, gratis.
 2. **Ficha principal.** Copia los textos de [listing-es.md](listing-es.md) y sube los gráficos de [graphics/](graphics/).
 3. **Contenido de la app.** Respuestas de la sección siguiente.
-4. **Prueba cerrada.** Crea una versión, sube el `.aab`, añade los testers y envíala a revisión.
+4. **Prueba cerrada.** Crea una versión, sube `build/segclock.aab`, añade los testers y envíala a revisión.
 5. **Producción.** Tras los 14 días de prueba, solicita acceso a producción y publica.
 
 ## Respuestas para "Contenido de la app"

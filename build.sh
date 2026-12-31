@@ -37,3 +37,25 @@ KS_PASS="$KS_PASS" "$BT/apksigner.bat" sign --ks "$KS" --ks-pass env:KS_PASS --k
     --ks-key-alias "$KS_ALIAS" --out build/segclock.apk build/aligned.apk
 "$BT/apksigner.bat" verify build/segclock.apk
 ls -la build/segclock.apk
+
+# --- Android App Bundle para Google Play (necesita tools/bundletool-all-*.jar) ---
+BUNDLETOOL="$(ls tools/bundletool-all-*.jar 2>/dev/null | head -1 || true)"
+if [ -z "$BUNDLETOOL" ]; then
+    echo "Sin bundletool en tools/: se omite el .aab"
+    exit 0
+fi
+
+# El bundle lleva el manifiesto y los recursos en formato protobuf.
+"$BT/aapt2.exe" link --proto-format -o build/proto.apk -I "$JAR" \
+    --manifest AndroidManifest.xml build/res.zip
+mkdir -p build/module/manifest build/module/dex
+(cd build/module && jar xf ../proto.apk \
+    && mv AndroidManifest.xml manifest/AndroidManifest.xml \
+    && cp ../dex/classes.dex dex/classes.dex \
+    && jar cMf ../base.zip manifest dex res resources.pb)
+
+java -jar "$BUNDLETOOL" build-bundle --modules=build/base.zip --output=build/segclock.aab --overwrite
+KS_PASS="$KS_PASS" jarsigner -keystore "$KS" -storepass:env KS_PASS -keypass:env KS_PASS \
+    -sigalg SHA256withRSA -digestalg SHA-256 build/segclock.aab "$KS_ALIAS" >/dev/null
+java -jar "$BUNDLETOOL" validate --bundle=build/segclock.aab >/dev/null
+ls -la build/segclock.aab
