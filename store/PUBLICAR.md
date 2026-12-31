@@ -11,12 +11,11 @@ Estado al 31 de diciembre de 2026.
 - [x] Android App Bundle: `bash build.sh` genera `build/segclock.aab`, firmado con la clave de subida y validado con bundletool. Los APK que salen del bundle se probaron en Android 16.
 - [x] Textos de la ficha: [listing-es.md](listing-es.md).
 - [x] Icono, gráfico de funciones y capturas: [graphics/](graphics/).
-- [x] Política de privacidad: [../PRIVACY.md](../PRIVACY.md).
+- [x] Política de privacidad: [../PRIVACY.md](../PRIVACY.md), publicada en <https://gist.github.com/neomatrixcode/0e09bc4311f2bebe32de234fdeccf0ef>. Si cambias `PRIVACY.md`, actualiza también el gist.
 
 ## Lo que falta
 
 - [ ] **Cuenta de desarrollador de Google Play.** Pago único de 25 USD y verificación de identidad en <https://play.google.com/console>.
-- [ ] **Publicar la política de privacidad en una URL pública.** Este repositorio es privado, así que `PRIVACY.md` no sirve como enlace. Opciones: un gist público, GitHub Pages en otro repositorio o cualquier página web propia.
 - [ ] **Prueba cerrada obligatoria.** Las cuentas personales nuevas deben hacer una prueba cerrada con al menos 12 testers durante 14 días antes de poder publicar en producción.
 
 ## Respaldar la clave de subida
@@ -37,7 +36,7 @@ Al crear la app en Play Console, acepta **Play App Signing**: Google guarda la c
 
 | Sección | Respuesta |
 |---|---|
-| Política de privacidad | La URL pública donde publiques `PRIVACY.md` |
+| Política de privacidad | <https://gist.github.com/neomatrixcode/0e09bc4311f2bebe32de234fdeccf0ef> |
 | Anuncios | No contiene anuncios |
 | Acceso a la app | Todas las funciones están disponibles sin restricciones |
 | Clasificación de contenido | Categoría "Utilidad"; todas las preguntas del cuestionario en "No" |

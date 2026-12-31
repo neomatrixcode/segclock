@@ -19,4 +19,4 @@ Reloj Segmentos no recopila, almacena ni comparte datos personales.
 
 ## Contacto
 
-Para cualquier duda sobre esta política, abre una incidencia en el repositorio del proyecto o escribe al correo de contacto publicado en la ficha de Google Play.
+Para cualquier duda sobre esta política, escribe al correo de contacto publicado en la ficha de la app en Google Play.
