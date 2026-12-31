@@ -4,6 +4,10 @@ Reloj de mesa para Android con dígitos de siete segmentos a pantalla completa. 
 
 ![Reloj en un teléfono](store/graphics/phone-2.png)
 
+## Descargar
+
+El APK firmado de cada versión está en [Releases](https://github.com/neomatrixcode/segclock/releases/latest). Para instalarlo hay que permitir la instalación de apps de origen desconocido en el dispositivo.
+
 ## Funciones
 
 - Hora a pantalla completa, con la pantalla siempre encendida y visible sobre la pantalla de bloqueo.
